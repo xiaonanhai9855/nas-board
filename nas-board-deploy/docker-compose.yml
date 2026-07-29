@@ -1,0 +1,12 @@
+﻿services:
+  nas-board:
+    build: .
+    container_name: nas-board
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PORT=3000
+      - DB_PATH=/app/data/nas-board.db
+    restart: unless-stopped
